@@ -1,0 +1,584 @@
+Foundation of AI 2026 S1
+Assignment 3
+            Assessment Type: Group assignment (no more than five members, all members
+            must be from different disciplines).
+
+            Submit online via Canvas → Assignments → Assignment 3.
+
+            Marks awarded for meeting requirements as closely as possible.
+
+            Clarifications/updates may be made via announcements/relevant discussion forums.
+
+            Due date: 14th June 11:59pm; Deadlines will not be advanced, but they may be
+            extended. Please check Canvas → Assignments → Assignment 3 for the most up to
+            date information.
+
+            As this is a major assignment, a university standard late penalty of 10% per each
+            working day applies for up to 5 working days late, unless special consideration has
+            been granted.
+            Weighting: 40 marks out of 100
+
+
+
+Background Information
+AI is reshaping many aspects of industry and society. As AI technologies continue to expand across
+business, healthcare, education, engineering, government, and community services, it becomes
+increasingly important to design, deploy, and manage new AI products and systems in ways that are
+innovative, safe, and ethically responsible. As a student in this course, you have developed foundational
+knowledge of what AI is, how it works at a conceptual level, how it is applied in practice, and how it should
+be evaluated responsibly. This final group assessment builds on that foundation. Rather than analysing
+existing AI systems (Assessment 1) or using AI tools individually (Assessment 2A/2B), you will now work
+collaboratively to design and pitch a new AI product that addresses a real-world need.
+
+The purpose of this assessment is not to create a technically complex system, but to demonstrate that you
+can think strategically and responsibly about AI innovation. Your team will identify a problem, define the
+scope and purpose of a proposed AI solution, outline data requirements and evaluation plans, and critically
+address ethical, safety, security, and inclusivity considerations. A working prototype or proof of concept is
+desirable but not compulsory; the emphasis is on clarity of design, feasibility, and responsible
+implementation. Marks are awarded for meeting requirements as closely as possible and for demonstrating
+informed judgement, critical thinking, structured planning, and professional communication. Your project
+must adhere to the following foundational AI design and responsible innovation principles:
+
+a) Use AI terminology accurately. Use terms such as deep learning, LLM, evaluation metrics, bias, and
+   model validation correctly. Concepts should be applied precisely and explained clearly
+b) Design based on justification not assumption. Clearly explain why AI is suitable for the identified
+   problem. Avoid unsupported claims such as “AI will solve this problem completely”.
+c) Demonstrate critical thinking by discussing both benefits and limitations. Consider issues such
+   as cost, safety and scalability. An AI product must acknowledge risks as well as opportunities.
+d) Ensure relevance and feasibility. You must demonstrate logical alignment between the identified
+   real need, the proposed AI approach, the required data, the evaluation strategy and so on.
+e) Prioritise ethics, safety, and responsible AI development. Your proposal must address bias
+   mitigation, data protection, security risks, inclusivity, community impact, and protection of
+
+
+                                                                                                  Page 1 of 11
+                                        RMIT Classification: Trusted
+     disadvantaged groups. The product should be designed to be trustworthy, transparent, and suitable
+     for deployment across diverse communities.
+f)   Follow academic integrity and collaborative accountability requirements. All sources must be
+     referenced appropriately. All group members must contribute meaningfully to the project.
+
+You are being assessed on your ability to collaboratively design an AI product in an informed, ethical,
+structured, and professionally responsible manner. Submissions that do not demonstrate meaningful
+engagement with AI design (e.g., vague ideas without data planning, no evaluation strategy, or no ethical
+consideration) may receive a low mark.
+
+
+
+
+1. Overview
+
+In this assessment, you will work collaboratively to design and pitch a new AI product that addresses a
+real-world need. This task requires you to think strategically about how AI products are conceived,
+developed, evaluated, and deployed responsibly. As AI systems become more widespread, the
+responsibility to design products that are innovative, safe, ethical, and inclusive becomes critically
+important. Poorly designed or insufficiently tested AI systems may cause unintended harm, including bias,
+privacy violations, misinformation, security vulnerabilities, or exclusion of disadvantaged groups.
+Professionals across disciplines must therefore be able not only to use AI technologies, but also to
+evaluate risks and ensure responsible deployment. In this group project, your role is to act as a
+multidisciplinary team proposing a new AI-based product. You will:
+
+     •   Identify a real-world problem or unmet need;
+     •   Propose an AI-driven solution with a clearly defined purpose and scope;
+     •   Outline the data requirements, development strategy, and evaluation plan;
+     •   Analyse ethical, safety, bias, and inclusivity considerations; and
+     •   Present your proposal in a professional pitch format supported by structured documentation.
+
+A working prototype or proof of concept is desirable but not compulsory. The primary focus of this
+assessment is on clarity of reasoning, feasibility of design, responsible innovation, and effective team
+collaboration. You will meet these requirements by developing a structured project proposal and
+presentation that demonstrate logical planning, ethical awareness, and critical evaluation. This task does
+not require advanced technical expertise; however, it does require informed judgement, evidence-based
+reasoning, and professional communication.
+
+
+
+
+2. Assessment Criteria
+
+This assessment will determine your and your team’s ability to:
+
+     1. Demonstrate effective teamwork and project management, including clear planning, task
+        allocation, coordination of responsibilities, documentation of meetings, and evidence of
+        collaborative decision-making throughout the project.
+     2. Identify and define a real-world problem or unmet need that can be addressed through an AI-based
+        product, with a clearly articulated purpose, scope, stakeholders, and target users.
+     3. Develop a structured and feasible AI product proposal, demonstrating foundational understanding
+        of AI concepts and explaining how the proposed system would function in practice.
+     4. Design a clear data and evaluation strategy, e.g., identification of required data, consideration of
+        data quality and bias, proposed performance metrics, validation approach, and refinement strategy.
+     5. Critically evaluate ethical, safety, and social considerations associated with the proposed AI
+        product, including bias mitigation, security, and protection of privacy and vulnerable groups.
+
+
+
+                                                                                   Page 2 of 11
+                                       RMIT Classification: Trusted
+   6. Support claims and design decisions with credible evidence, drawing on relevant case studies,
+      research, or industry examples where appropriate, and applying correct referencing practices.
+   7. Communicate professionally and persuasively as a team, delivering a coherent, well-structured
+      pitch and supporting documentation that demonstrate clarity of thought, audience awareness, and
+      integration of contributions from all group members.
+   8. Demonstrate informed judgement and balanced reasoning, recognising both the innovative
+      potential and the limitations of AI, and showing maturity in evaluating trade-offs between
+      performance, cost, safety, and social impact.
+
+
+
+
+3. Learning Outcomes
+
+On successful completion of this assessment, you will be able to:
+
+   1. Demonstrate knowledge of foundational Artificial Intelligence concepts, including common AI
+      approaches, terminology, and evaluation principles introduced in the course.
+   2. Apply AI concepts to a real-world problem context by proposing an AI-based product that
+      addresses an identified need within an industry, community, or professional domain.
+   3. Analyse and evaluate AI product design decisions, including consideration of feasibility, data
+      requirements, development strategy, and potential impacts of the proposed system.
+   4. Demonstrate understanding of ethical, safety, and responsible AI practices, including issues such
+      as bias mitigation, privacy protection, transparency, security, inclusivity, and harm prevention.
+   5. Collaborate effectively in a multidisciplinary team, demonstrating appropriate project planning,
+      task coordination, and professional communication through a structured group pitch and
+      supporting documentation.
+
+
+
+
+4. Getting Started
+
+In this assessment, you will work collaboratively in a team to design and pitch a new AI product that
+addresses a real-world need. Your team will propose a new AI product and pitch it to a professional
+audience. A working prototype or proof of concept is highly desirable but not compulsory. The emphasis
+is on clarity of purpose, feasibility of design, structured planning, ethical responsibility, and effective
+teamwork.
+
+
+
+
+Project Requirements
+
+Your project must demonstrate clear and logical development across the following areas:
+
+1. Problem Identification and Purpose
+
+   •   Identify a real-world problem or unmet need.
+   •   Define the scope and purpose of the proposed AI product.
+   •   Identify target users or stakeholders.
+   •   Justify why AI is appropriate for addressing this problem.
+
+The problem should be realistic, relevant, and meaningful. AI must not be added superficially; its role must
+be clearly justified.
+
+
+
+
+                                                                                   Page 3 of 11
+                                       RMIT Classification: Trusted
+2. Market Need and Value Proposition
+
+You must demonstrate that the proposed product has practical relevance, including
+
+   •   Identifying the market need or societal demand.
+   •   Brief competitor comparison (if applicable).
+   •   Explanation of value creation.
+   •   Discussion of potential cost considerations versus benefits.
+   •   Consideration of scalability and sustainability.
+
+
+
+3. AI Development Plan
+
+   •   The type of AI system proposed (e.g. classifier, recommender, predictive model, generative
+       assistant, coding agents, agentic systems and so on.).
+   •   Data requirements:
+          o Type of data needed.
+          o Data source considerations.
+          o Data sensitivity and privacy concerns.
+          o Potential bias in datasets.
+   •   Model training and refinement strategy.
+   •   Evaluation plan:
+          o Performance metrics.
+          o Testing approach.
+          o Validation across different user groups.
+   •   Continuous improvement and monitoring plan.
+
+Technical complexity is not the focus; structured reasoning and feasibility analysis are.
+
+
+
+4. Risk Analysis, Ethics, Safety, and Security
+
+This is a major component of the assessment. You must analyse:
+
+   •   Safety risks (system failure, misuse, over-reliance).
+   •   Ethical risks (bias, discrimination, exclusion).
+   •   Privacy concerns.
+   •   Security vulnerabilities.
+   •   Risks to disadvantaged or vulnerable communities.
+   •   Transparency and explainability considerations.
+
+You must propose mitigation strategies, such as:
+
+   •   Bias detection and correction approaches.
+   •   Governance mechanisms.
+   •   Human oversight.
+   •   Data protection safeguards.
+   •   Community engagement or inclusive design strategies.
+
+Your product should be designed to be trusted, secure, inclusive, and suitable for deployment across
+diverse communities.
+
+
+
+
+                                                                                   Page 4 of 11
+                                         RMIT Classification: Trusted
+Required Deliverables
+
+Your group must submit at least the following five components:
+
+
+
+(1) Pitch Slide Deck (for 3-Minute Presentation)
+
+
+A concise PowerPoint slide deck suitable for a 3-minute professional pitch. The slide deck should:
+
+    •   Clearly define the problem and proposed solution.
+    •   Highlight the AI approach.
+    •   Demonstrate value and differentiation.
+    •   Emphasise ethics, safety, and responsible deployment.
+    •   Be visually clear and professionally structured.
+
+This is not a full technical presentation — it is a strategic pitch.
+
+
+
+(2) Detailed Project Proposal Document
+
+
+A comprehensive written proposal expanding on the slide deck. This proposal must include:
+
+    •   Problem definition and justification.
+    •   Market and value analysis (including cost considerations).
+    •   AI development plan.
+    •   Data requirements and sourcing strategy.
+    •   Model evaluation and refinement plan.
+    •   Risk analysis and mitigation strategies.
+    •   Ethics, safety, bias, privacy, and security considerations.
+    •   Long-term deployment and scalability strategy.
+
+This document should demonstrate structured reasoning, feasibility, and professional communication.
+
+
+
+(3) Mock-up or Prototype
+
+
+Your team must submit a product mock-up showing user interaction with the proposed AI system. This
+may include:
+
+    •   Interface sketches.
+    •   Workflow diagrams.
+    •   System architecture overview.
+    •   Interaction scenarios.
+
+A working prototype or proof of concept is highly desirable but not compulsory. A strong mock-up
+demonstrating clear user-system interaction is acceptable.
+
+
+
+
+                                                                               Page 5 of 11
+                                       RMIT Classification: Trusted
+If your team develops a working system, you can provide the public web URL in your submission for a
+web-based system. For a code-based system, you can submit the executable code and provide clear,
+step-by-step instructions on how to run the system.
+
+The system must be self-contained and should not rely on proprietary software, paid platforms, or external
+libraries/packages that are not available on standard RMIT lab computers. If additional open-source
+libraries are required, installation instructions must be clearly documented. The teaching team must be
+able to run or access your system without requiring special permissions, paid subscriptions, or institutional
+access beyond standard RMIT resources.
+
+If technical constraints prevent full deployment, you may:
+
+   •   Provide a detailed mock-up demonstrating interface design and system workflow.
+   •   Record a short screen-capture video showing how users would interact with the proposed
+       system.
+   •   Include annotated screenshots that explain system functionality and AI decision flow.
+
+Screen-recorded demonstrations (e.g. MP4 format) may be included in the submission to illustrate
+interaction, functionality, and intended behaviour.
+
+The purpose of this requirement is to demonstrate feasibility, usability, and clarity of system design —
+not technical perfection. The focus is on showing how the proposed AI product would function in practice
+and how users would engage with it.
+
+
+
+(4) Project Plan and Team Management Documentation
+
+
+Your team must submit a project plan outlining:
+
+   •   Development stages.
+   •   Timeline.
+   •   Milestones.
+   •   Task allocation among team members.
+   •   Evidence of coordination and planning.
+
+This demonstrates project management capability and teamwork.
+
+
+
+(5) Contribution List and Peer Review
+
+
+Your team must also submit a separate document, contribution.doc, to outline:
+
+   •   A clear contribution list outlining each member’s responsibilities.
+   •   Peer evaluation of team members.
+   •   Timeline of key group meetings and decisions.
+
+This ensures accountability and fair contribution.
+
+
+
+
+                                                                                    Page 6 of 11
+                                       RMIT Classification: Trusted
+Teamwork Expectations
+
+This is a collaborative project. Your team is expected to:
+
+   •   Allocate roles clearly.
+   •   Document meetings.
+   •   Manage time effectively.
+   •   Coordinate work professionally.
+   •   Resolve conflicts constructively.
+
+Individual marks may be adjusted based on peer review and contribution evidence.
+
+
+
+
+Summary
+
+By completing this assessment, you will demonstrate your ability to:
+
+   •   Design a structured and feasible AI product proposal.
+   •   Analyse market, data, and evaluation considerations.
+   •   Address ethics, safety, bias, and security responsibly.
+   •   Communicate professionally in a pitch format.
+   •   Collaborate effectively through structured project management.
+
+
+
+
+                                                                              Page 7 of 11
+                                       RMIT Classification: Trusted
+
+Marking Guide
+Component 1 — Problem Definition and Product Purpose: Clearly                             [ 3 marks ]
+define the real-world need and the purpose of the proposed AI product.
+
+• A meaningful real-world problem or unmet need. (1)
+• Clear definition of the target users and intended impact. (1)
+• Well-defined scope and justification of why AI is relevant. (1)
+
+
+
+Component 2 — AI Product Design and Feasibility: How the proposed                         [ 8 marks ]
+AI system would function and how it could realistically be developed.
+
+• Clear explanation of the AI system and its intended functionality. (2)
+• Quality of mock-up or prototype, clearly demonstrating user–system
+  interaction and workflow. (4)
+• Development plan, including refinement and feasibility considerations. (2)
+
+
+
+Component 3 — Data Strategy & Evaluation Plan: Show development                           [ 4 marks ]
+ability through appropriate data use and performance evaluation.
+
+• Clear identification of required data, sourcing and quality issues. (1)
+• Consideration of bias, representativeness, and privacy in the data. (1)
+• Evaluation, including performance metrics and validation strategy. (2)
+
+
+
+Component 4 — Ethics, Safety, and Responsible AI Design: Show                             [ 7 marks ]
+critical awareness of ethical, safety, and security challenges, and the
+ability to propose mitigation strategies.
+
+• Identification of key ethical risks (e.g. bias and discrimination). (3)
+• Safety and security consideration (e.g. misuse & privacy breaches). (2)
+• Clear mitigation plan and responsible deployment strategies. (2)
+
+
+
+Component 5 — Presentation and Pitch: Communicate the proposed                           [ 5 marks ]
+AI product clearly and professionally through the pitch talk and slide deck.
+
+• Slide deck is clear, well-prepared, and suitable for a 3-minute pitch. (2)
+• Pitch communication is concise, yet persuasive, engaging. (2)
+• Key points clearly delivered (goal, solution, responsible AI focus). (1)
+
+
+
+Component 6 — Documentation Quality: Show clarity and coherence                          [ 5 marks ]
+in the written proposal and supporting mock-up/prototype materials.
+
+• Proposal document is logically structured, detailed, and coherent. (3)
+• Good writing style, with appropriate tone and presentation quality. (2)
+
+
+
+
+                                                                               Page 8 of 11
+                                        RMIT Classification: Trusted
+
+
+Component 7 —Teamwork and Project Management: Show effective                              [ 5 marks ]
+collaboration, coordination, and accountability as a project team.
+
+• Clear project plan, timeline, and task allocation. (3)
+• Clear documentation of individual contributions and peer review
+  accountability. (2)
+
+
+Progressive Submissions: three prior to the final submission (1 x 3)                       [ 3 marks ]
+
+
+
+
+Total                                                                                     [ 40 marks ]
+
+
+
+
+Important Note on Group and Individual Marks
+
+The marking guide above applies to the overall team submission, and the score awarded represents
+the group project mark.
+
+Individual student marks may be adjusted based on:
+
+   •    Documented contribution evidence
+   •    Peer review outcomes
+   •    Level of participation in the project deliverables and presentation
+
+Further details on how individual scores are calculated will be provided on the Assignment 3 Canvas
+assessment page.
+
+
+
+
+Project Pitch
+Further details regarding the project pitch (including format, schedule, and assessment procedures) will
+be announced separately on Canvas closer to Week 12. The pitch session will be organised after the
+Assignment 3 submission deadline. Students are expected to attend and present as scheduled.
+
+
+
+
+                                                                                Page 9 of 11
+                                         RMIT Classification: Trusted
+
+Submission Instructions
+
+Submit a zip file
+Zip your project as a zip file, which should contain four PDF files or four Word files; the file name should
+include submitter’s ID, e.g. s1234567-Assignment3.zip, or project name, e.g. AI_Market_Hero.zip.
+
+Submit the zip file to Canvas under Assignments.
+
+You are required to submit regularly to show progress, at least one submission per stage per
+team unless you complete early. Make one submission after completing each stage.
+Canvas will keep all submissions.
+
+No extension request will be granted if there is no sufficient number of submissions.
+
+Marking is purely based on the last version. Early submissions are ONLY for progress
+management. You can even submit an empty file at early stages. Early submissions apparently
+may contain less than four files, e.g. only one for Stage 1, two at Stage 2, three at Stage 3.
+
+Zip all required project materials into a single .zip file, which should contain the following files:
+
+   1.   Detailed project proposal document (PDF or Word)
+   2.   Mock-up / prototype evidence (PDF, images, link document, or short video file if appropriate)
+   3.   Project plan, schedule, and task allocation document (PDF or Word)
+   4.   Pitch slide deck (PDF or PowerPoint)
+   5.   Contribution list and peer review document (PDF or Word)
+
+ONLY ONE team member should submit the project on behalf of the group. Multiple submissions from
+different team members for the same project are not permitted.
+
+However, the designated submitter is still required to submit regularly to demonstrate progress, with at
+least one submission per week unless the work is completed early. Canvas will retain all submissions.
+
+   •    One mark will be awarded for each weekly submission made prior to the final submission, up to a
+        maximum of three marks.
+   •    Early submissions may contain incomplete materials (e.g., only draft slides or an outline
+        proposal). This is acceptable and encouraged for progress tracking
+
+The zip file name must include the student ID of the submitter, for example s1234567-Assignment3.zip,
+or the name of the project, for example AI_Market_Hero.zip.
+
+Submit the zip file to Canvas under Assignments → Assignment 3.
+
+Marking is based only on the final submitted version. Early submissions are for progress
+monitoring only and are not graded for content quality.
+
+No extension request will be granted if there is insufficient evidence of ongoing progress
+submissions.
+
+You may submit placeholder or draft files in early weeks if necessary, but regular submission is
+expected.
+
+
+
+
+                                                                                      Page 10 of 11
+                                       RMIT Classification: Trusted
+
+
+Academic Integrity and Plagiarism (Standard RMIT Warning)
+Your essay will be automatically checked for similarity against other submissions so please make sure
+your submitted project is entirely your own work.
+
+Academic integrity is about honest presentation of your academic work. It means acknowledging the work
+of others while developing your own insights, knowledge, and ideas. You should take extreme care that
+you have:
+
+   •   Acknowledged words, data, diagrams, models, frameworks and / or ideas of others you have
+       quoted (i.e., directly copied), summarised, paraphrased, discussed, or mentioned in your
+       assessment through the appropriate referencing methods.
+   •   Provided a reference list of the publication details so your reader can locate the source if necessary.
+       This includes material taken from internet sites.
+
+If you do not acknowledge the sources of your material, you may be accused of plagiarism because you
+have passed off the work and ideas of another person without appropriate referencing, as if they were your
+own.
+RMIT University treats plagiarism as a very serious offence constituting misconduct. Plagiarism covers a
+variety of inappropriate behaviours, including:
+
+   •   Failure to properly document a source.
+   •   Copyright material from the internet or databases.
+   •   Collusion between students.
+
+For further information on our policies and procedures, please refer to the University website.
+
+
+
+
+Assessment Declaration
+When you submit your project electronically, you agree to the RMIT Assessment Declaration.
+
+
+
+
+                                                                                   Page 11 of 11
+
