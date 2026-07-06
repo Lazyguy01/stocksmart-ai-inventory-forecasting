@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSmart — Local Vendor Inventory Predictor</title>
+    <meta name="description"
+        content="AI-powered inventory prediction for small grocery vendors. Reduce waste, prevent stockouts.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js for our prediction graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!--LOGIN overview -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <div class="brand-icon">🥬</div>
+            <h2>Welcome to StockSmart</h2>
+            <p>Please log in to your vendor dashboard.</p>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label
+                        style="font-size:0.8rem; font-weight:600; color:var(--gray-600); margin-bottom:0.3rem; display:block;">Store
+                        Name</label>
+                    <input type="text" id="loginStoreName" class="form-control" placeholder="e.g. Melbourne Fresh"
+                        required style="width:100%;">
+                </div>
+                <div class="form-group">
+                    <label
+                        style="font-size:0.8rem; font-weight:600; color:var(--gray-600); margin-bottom:0.3rem; display:block;">Your
+                        Initials</label>
+                    <input type="text" id="loginInitials" class="form-control" placeholder="e.g. JM" required
+                        maxlength="3" style="width:100%;">
+                </div>
+                <button type="submit" class="btn-primary login-btn">Enter Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- sidebar nav -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🥬</div>
+            <h1 class="brand-name">StockSmart</h1>
+            <span class="brand-tag">AI Inventory Predictor</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="sales" id="nav-sales">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Log Sales</span>
+            </a>
+            <a href="#" class="nav-item" data-section="predictions" id="nav-predictions">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Predictions</span>
+            </a>
+            <a href="#" class="nav-item" data-section="orders" id="nav-orders">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Order List</span>
+            </a>
+            <a href="#" class="nav-item" data-section="insights" id="nav-insights">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Insights</span>
+            </a>
+            <a href="#" class="nav-item" data-section="inventory" id="nav-inventory">
+                <span class="nav-icon"></span>
+                <span class="nav-label">Manage Inventory</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="vendor-info">
+                <div class="vendor-avatar">JM</div>
+                <div class="vendor-details">
+                    <span class="vendor-name">[Vendor Name]</span>
+                    <span class="vendor-loc">Melbourne, VIC</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- hamburger for mobile -->
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+
+    <!-- main content area -->
+    <main class="main-content">
+
+        <!-- DASHBOARD SECTION  -->
+        <section class="content-section active" id="section-dashboard">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">Dashboard Overview</h2>
+                    <p class="section-sub">Good morning! Here's your store snapshot for today.</p>
+                </div>
+                <div class="header-date" id="currentDate"></div>
+            </header>
+
+            <!-- weather + holidays strip -->
+            <div class="context-strip">
+                <div class="context-card weather-card" id="weatherCard">
+                    <div class="context-icon">🌤️</div>
+                    <div class="context-info">
+                        <span class="context-label">Melbourne Weather</span>
+                        <span class="context-value" id="weatherTemp">18°C — Partly Cloudy</span>
+                        <span class="context-detail" id="weatherForecast">Rain expected Thursday</span>
+                    </div>
+                </div>
+                <div class="context-card holiday-card" id="holidayCard">
+                    <div class="context-icon">📅</div>
+                    <div class="context-info">
+                        <span class="context-label">Upcoming Events</span>
+                        <span class="context-value" id="holidayName">Queen's Birthday Weekend</span>
+                        <span class="context-detail" id="holidayImpact">+15% expected foot traffic</span>
+                    </div>
+                </div>
+                <div class="context-card alert-card">
+                    <div class="context-icon">⚠️</div>
+                    <div class="context-info">
+                        <span class="context-label">Stock Alert</span>
+                        <span class="context-value">3 items running low</span>
+                        <span class="context-detail">Avocados, Free-range Eggs, Sourdough</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI cards row -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">Today's Sales</span>
+                    <span class="kpi-value" id="kpiSales">$1,247</span>
+                    <span class="kpi-change positive">↑ 8.3% vs last week</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Items Sold</span>
+                    <span class="kpi-value" id="kpiItems">184</span>
+                    <span class="kpi-change positive">↑ 12 more than avg</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Waste Saved</span>
+                    <span class="kpi-value" id="kpiWaste">$89</span>
+                    <span class="kpi-change positive">↓ 23% less spoilage</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Prediction Accuracy</span>
+                    <span class="kpi-value" id="kpiAccuracy">87%</span>
+                    <span class="kpi-change neutral">Rolling 7-day avg</span>
+                </div>
+            </div>
+
+            <!-- main chart area -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>Weekly Sales vs Predicted Demand</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-range="7d">7 Days</button>
+                        <button class="chart-btn" data-range="14d">14 Days</button>
+                        <button class="chart-btn" data-range="30d">30 Days</button>
+                    </div>
+                </div>
+                <div style="position:relative;height:320px;width:100%;">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- top items grid -->
+            <div class="dual-grid">
+                <div class="card">
+                    <h3 class="card-title"> Top Sellers Today</h3>
+                    <ul class="item-list" id="topSellers">
+                        <!-- filled by JS -->
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"> Restock Urgently</h3>
+                    <ul class="item-list" id="restockList">
+                        <!-- filled by JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!--  SALES LOGGING SECTION  -->
+        <section class="content-section" id="section-sales">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">Log Today's Sales</h2>
+                    <p class="section-sub">Quick-add what you sold today. This feeds the prediction engine.</p>
+                </div>
+            </header>
+
+            <div class="sales-input-area">
+                <form class="sales-form" id="salesForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemSelect">Product</label>
+                            <select id="itemSelect" class="form-control">
+                                <option value="">-- Select item --</option>
+                                <!-- filled dynamically by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="qtyInput">Quantity Sold</label>
+                            <input type="number" id="qtyInput" class="form-control" min="0" placeholder="e.g. 24">
+                        </div>
+                        <div class="form-group">
+                            <label for="priceInput">Unit Price (AUD)</label>
+                            <input type="number" id="priceInput" class="form-control" step="0.01" min="0"
+                                placeholder="e.g. 2.50">
+                        </div>
+                        <button type="submit" class="btn-primary" id="addSaleBtn">+ Add Sale</button>
+                    </div>
+                </form>
+
+                <div class="sales-today-table">
+                    <h3>Today's Logged Sales</h3>
+                    <table class="data-table" id="salesTodayTable">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty Sold</th>
+                                <th>Unit Price</th>
+                                <th>Revenue</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTodayBody">
+                            <!-- rows added by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- recent 7-day sales history -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 class="card-title"> Last 7 Days — Sales History</h3>
+                <div style="position:relative;height:280px;width:100%;"><canvas id="salesHistoryChart"></canvas></div>
+            </div>
+        </section>
+
+        <!--  PREDICTIONS SECTION -->
+        <section class="content-section" id="section-predictions">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">AI Demand Predictions</h2>
+                    <p class="section-sub">Next 7 days forecast based on your sales history, weather, and upcoming
+                        events.</p>
+                </div>
+                <div class="ai-badge">AI-Powered</div>
+            </header>
+
+            <!-- prediction factors explanation -->
+            <div class="factors-strip">
+                <div class="factor-chip">
+                    <span></span> Sales History (60% weight)
+                </div>
+                <div class="factor-chip">
+                    <span></span> Weather Forecast (25% weight)
+                </div>
+                <div class="factor-chip">
+                    <span></span> Events & Holidays (15% weight)
+                </div>
+            </div>
+
+            <div class="predictions-grid" id="predictionsGrid">
+                <!-- prediction cards built by JS -->
+            </div>
+
+            <div class="chart-container">
+                <h3>7-Day Predicted Demand by Category</h3>
+                <div style="position:relative;height:320px;width:100%;"><canvas id="predictionChart"></canvas></div>
+            </div>
+        </section>
+
+        <!-- ORDER LIST SECTION -->
+        <section class="content-section" id="section-orders">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">Recommended Order List</h2>
+                    <p class="section-sub">What to order this week based on predicted demand and current stock levels.
+                    </p>
+                </div>
+                <button class="btn-secondary" id="exportOrderBtn">📥 Export as CSV</button>
+            </header>
+
+            <table class="data-table order-table" id="orderTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Current Stock</th>
+                        <th>Predicted 7-Day Demand</th>
+                        <th>Recommended Order</th>
+                        <th>Est. Cost (AUD)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orderBody">
+                    <!-- filled by JS -->
+                </tbody>
+            </table>
+
+            <div class="order-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Total Items to Order</span>
+                    <span class="summary-value" id="totalOrderItems">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Estimated Order Cost</span>
+                    <span class="summary-value" id="totalOrderCost">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Projected Revenue</span>
+                    <span class="summary-value" id="projectedRevenue">—</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSIGHTS SECTION -->
+        <section class="content-section" id="section-insights">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">AI Insights & Explanations</h2>
+                    <p class="section-sub">Understand why the AI made these predictions. Transparency matters.</p>
+                </div>
+            </header>
+
+            <div class="insights-grid" id="insightsGrid">
+                <!-- built by JS -->
+            </div>
+
+            <div class="dual-grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3 class="card-title"> Waste Reduction Tracker</h3>
+                    <div style="position:relative;height:280px;width:100%;"><canvas id="wasteChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"> Prediction Accuracy Over Time</h3>
+                    <div style="position:relative;height:280px;width:100%;"><canvas id="accuracyChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!--  MANAGE INVENTORY SECTION -->
+        <section class="content-section" id="section-inventory">
+            <header class="section-header">
+                <div>
+                    <h2 class="section-title">Manage Inventory</h2>
+                    <p class="section-sub">Add new custom items to your store. The AI will automatically start
+                        predicting demand.</p>
+                </div>
+            </header>
+
+            <div class="card" style="max-width: 600px;">
+                <h3 class="card-title">➕ Add New Item</h3>
+                <form id="addItemForm">
+                    <div class="inventory-form-grid">
+                        <div class="form-group">
+                            <label>Item Name</label>
+                            <input type="text" id="newItemName" class="form-control" placeholder="e.g. Watermelons"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="newItemCategory" class="form-control" required>
+                                <option value="produce">Fresh Produce</option>
+                                <option value="dairy">Dairy</option>
+                                <option value="meat">Meat</option>
+                                <option value="bakery">Bakery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit</label>
+                            <input type="text" id="newItemUnit" class="form-control" placeholder="e.g. kg, each, box"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Stock</label>
+                            <input type="number" id="newItemStock" class="form-control" min="0" placeholder="0"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cost Price ($)</label>
+                            <input type="number" id="newItemCost" class="form-control" step="0.01" min="0"
+                                placeholder="e.g. 2.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sell Price ($)</label>
+                            <input type="number" id="newItemSell" class="form-control" step="0.01" min="0"
+                                placeholder="e.g. 4.50" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Add Item to Inventory</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
